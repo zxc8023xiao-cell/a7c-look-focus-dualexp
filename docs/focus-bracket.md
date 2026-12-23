@@ -8,6 +8,15 @@ A7C 原厂没有对焦包围。`FocusBracket` 让相机自己完成：**读回�
 
 ![对比图](../assets/focus-bracket-comparison.jpg)
 
+## 菜单样式
+
+![FocusBracket 菜单样式](../assets/ui-focusbracket-menus.png)
+
+> 按 v0.11.14 实际代码的坐标/颜色/文案渲染的示意（非真机截图；图中 FD/位置为示例值）。
+> 单张：[第 0 页·闭环范围](../assets/ui-focusbracket-page0.png) · [第 1 页·高级](../assets/ui-focusbracket-advanced.png) · [设置起点子页](../assets/ui-focusbracket-setting.png)
+
+浮层是 640×480 全屏半透明（`C_FB_DIM` 暗纱 alpha≈14%，按钮底 alpha≈38%，绿色为开始按钮）；背景直接透出实时取景，方便边看画面边调对焦。所有点击都是左右半区：点一行左半边 = 减，右半边 = 加。
+
 ## 核心原理
 
 - **反馈量**：`CmnViewModelIfWrapper::getModelInfo(model 11, info 4)` 返回镜头的实际对焦距离 `FocusDist`（单位 mm）。A7C 可以实时读到它。

@@ -38,6 +38,26 @@
 
 ---
 
+## 🖥 菜单样式
+
+**FocusBracket 对焦包围浮层**（640×480 半透明浮层，取景画面直接可见）：
+
+![FocusBracket menus](assets/ui-focusbracket-menus.png)
+
+> 上图按 v0.11.14 实际代码的坐标、颜色与文案渲染，是菜单样式示意（非真机截图）。
+> 单张：[第 0 页 · 闭环范围](assets/ui-focusbracket-page0.png) · [第 1 页 · 高级 / 原生步进](assets/ui-focusbracket-advanced.png) · [设置起点子页](assets/ui-focusbracket-setting.png)
+
+**DblExp 双重曝光**使用 MLV2 的原生 Mods 子菜单（相机出厂的菜单样式）：
+
+```text
+机内双曝
+  模式        滤色 | 明亮 | 平均 | 加法 | 黑暗
+  残影        40% | 关闭
+  拍完行为    连续两张组 | 单次拍完停
+```
+
+---
+
 ## ✨ 两个功能
 
 | | 对焦包围 `FocusBracket` | 双重曝光 `DblExp` |
@@ -106,9 +126,10 @@
 │   ├── FocusBracket.mod     # 对焦包围 v0.11.14
 │   └── DblExp.mod           # 双重曝光 v0.11.14
 ├── docs/                    # 安装、功能说明
-├── assets/                  # README 用的压缩预览图
+├── assets/                  # README 用压缩预览图 + 菜单样式示意图
 ├── samples/                 # 桌面样张原文件（全分辨率，原始 EXIF）
 ├── tools/make_assets.py     # 由 samples 重新生成 assets
+├── tools/make_menu_mocks.py # 由代码坐标/颜色/文案生成 FocusBracket 菜单示意图
 ├── checksums.sha256
 ├── RELEASE_NOTES.md
 └── LICENSE
