@@ -40,7 +40,7 @@ def make_comparison():
     bg = (13, 16, 22)
     canvas = Image.new("RGB", (W, H), bg)
     d = ImageDraw.Draw(canvas)
-    d.text((pad, 16), "FocusBracket · 对焦包围", font=font(38, True), fill=(245, 247, 252))
+    d.text((pad, 16), "FocusBracket · 闭环对焦包围", font=font(38, True), fill=(245, 247, 252))
     d.text((W - pad - 320, 30), "Sony ILCE-7C  |  FW 2.00", font=font(19), fill=(140, 160, 180))
     for i, (fn, title, note) in enumerate(names):
         x = pad + i * (pw + gap)

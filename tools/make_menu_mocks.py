@@ -137,7 +137,7 @@ def main():
     margin, gap, top = 24, 24, 96
     canvas = Image.new("RGB", (margin * 2 + W * 3 + gap * 2, top + H + 62), (13, 16, 22))
     d = ImageDraw.Draw(canvas)
-    d.text((margin, 16), "FocusBracket 菜单样式 · v0.11.14", font=ImageFont.truetype(FONT_B, 28), fill=(245, 247, 250))
+    d.text((margin, 16), "FocusBracket 闭环对焦包围 · 菜单样式 v0.11.14", font=ImageFont.truetype(FONT_B, 28), fill=(245, 247, 250))
     d.text((margin, 56), "640×480 半透明浮层 · 按实际代码坐标/颜色/文案渲染的示意图（非真机截图）",
            font=ImageFont.truetype(FONT, 17), fill=(150, 170, 190))
     for i, (im, lab) in enumerate([

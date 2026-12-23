@@ -1,8 +1,8 @@
 <div align="center">
 
-# A7C LOOK · 对焦包围 & 双重曝光
+# A7C LOOK · 闭环对焦包围 & 双重曝光
 
-**Sony ILCE-7C（FW 2.00）机内功能模组 —— 不接手机、不接电脑，相机自己完成对焦包围与双重曝光。**
+**Sony ILCE-7C（FW 2.00）机内功能模组 —— 不接手机、不接电脑，相机自己完成闭环对焦包围与双重曝光。**
 
 ![Camera](https://img.shields.io/badge/Camera-Sony%20ILCE--7C-2ea44f?style=flat-square)
 ![Firmware](https://img.shields.io/badge/Firmware-2.00-blue?style=flat-square)
@@ -14,11 +14,16 @@
 > [!WARNING]
 > 这是个人研究项目，**不是 Sony 官方功能**。仅适配 **ILCE-7C / 固件 2.00**，依赖第三方 MLV2 模组框架（本仓库不包含）。修改相机内部行为有风险（重启、卡死、SD 卡数据等），请先备份存储卡，自行承担使用风险。
 
+> [!IMPORTANT]
+> **这不是普通的（开环步进）对焦包围，而是闭环对焦包围。** 普通对焦包围按预设步数/时长盲走，无法确认镜头是否真的到位；本模组每一步都用 **`FocusDist` 实时对焦距离反馈** 闭环控制，到位（±0.80 位置点）才拍，丢步会重试，走不到会中止而不是乱拍。
+>
+> Mods 菜单里它的显示名是「对焦包围」，但功能上是 **FocusDist 闭环对焦包围**。
+
 ---
 
 ## 📷 实拍样张
 
-### 对焦包围 · FocusBracket
+### 闭环对焦包围 · FocusBracket
 
 ![FocusBracket comparison](assets/focus-bracket-comparison.jpg)
 
@@ -40,7 +45,7 @@
 
 ## 🖥 菜单样式
 
-**FocusBracket 对焦包围浮层**（640×480 半透明浮层，取景画面直接可见）：
+**FocusBracket 闭环对焦包围浮层**（640×480 半透明浮层，取景画面直接可见）：
 
 ![FocusBracket menus](assets/ui-focusbracket-menus.png)
 
@@ -60,17 +65,17 @@
 
 ## ✨ 两个功能
 
-| | 对焦包围 `FocusBracket` | 双重曝光 `DblExp` |
+| | 闭环对焦包围 `FocusBracket` | 双重曝光 `DblExp` |
 | --- | --- | --- |
-| 一句话 | 相机自动逐步移动焦点，包围拍下一组照片 | 连拍两张，相机内部把两张叠成一张 |
+| 一句话 | FocusDist 实时反馈，闭环移动到每个目标后拍一张 | 连拍两张，相机内部把两张叠成一张 |
 | 核心 | `FocusDist` 实时测距闭环 | 原生 `MprIf::WriteStill` 机内合成 |
 | 机内 | ✅ 不接手机 / 电脑 | ✅ 不接手机 / 电脑 |
 | 输出 | 多张 6000×4000 JPEG（+ 其它原厂格式，视机内设置） | 1 张正常首图 + 1 张合成图 |
 | 版本 | v0.11.14 | v0.11.14 |
 
-### 对焦包围 FocusBracket
+### 闭环对焦包围 FocusBracket
 
-- **真正的闭环**：每一步都通过 `getModelInfo(11,4)` 读回镜头真实对焦距离 `FocusDist`（mm），而不是盲走步数。
+- **真正的闭环对焦包围**：每一步都通过 `getModelInfo(11,4)` 读回镜头真实对焦距离 `FocusDist`（mm），用误差计算下一次步进；不是按固定步数盲走的普通对焦包围。
 - **范围包围**：设定 `起始位置` / `结束位置`（0 = 近端限位，100 = 无穷远），张数 1–299，拍摄前延时 0–30 秒；支持反向（起点 > 终点）。
 - **位置刻度**：`位置 = 100 × (1 − 近端FD / 当前FD)`，近端限位由每次开始前自动 homing 得到。
 - **手动定起点 / 终点**：进入透明的手动对焦子页，实时显示 FD / 位置 / MF-AF，转对焦环到合适位置后按 OK 记录。
@@ -115,7 +120,7 @@
 ## 📖 文档
 
 - **[docs/install.md](docs/install.md)** —— 安装、首次设置、常见问题
-- **[docs/focus-bracket.md](docs/focus-bracket.md)** —— 对焦包围完整说明（闭环、参数、调参建议、限制）
+- **[docs/focus-bracket.md](docs/focus-bracket.md)** —— 闭环对焦包围完整说明（闭环原理、参数、调参建议、限制）
 - **[docs/double-exposure.md](docs/double-exposure.md)** —— 双重曝光完整说明（5 种模式、取景残影、出图规格）
 - **[RELEASE_NOTES.md](RELEASE_NOTES.md)** —— 版本说明（v0.11.14 等）
 - **[samples/README.md](samples/README.md)** —— 样张来源与参数说明
@@ -123,7 +128,7 @@
 ```text
 .
 ├── mods/                    # 两个 .mod 成品（放进 SD:/mods/）
-│   ├── FocusBracket.mod     # 对焦包围 v0.11.14
+│   ├── FocusBracket.mod     # 闭环对焦包围 v0.11.14
 │   └── DblExp.mod           # 双重曝光 v0.11.14
 ├── docs/                    # 安装、功能说明
 ├── assets/                  # README 用压缩预览图 + 菜单样式示意图
@@ -141,7 +146,7 @@
 
 - 仅支持 **Sony ILCE-7C，固件 2.00**。其它机身/固件不兼容，请勿尝试。
 - 需要 **MLV2 模组管理器**；本仓库只提供 `.mod` 文件、文档和样张，不包含加载器。
-- **对焦包围**：依赖镜头返回的 `FocusDist`。自动切 MF 是“尽力而为”，建议先把相机/镜头设为 MF 再开始；拍摄中不要转对焦环或变焦。未能收敛时会中止整组。
+- **闭环对焦包围**：依赖镜头返回的 `FocusDist`。自动切 MF 是“尽力而为”，建议先把相机/镜头设为 MF 再开始；拍摄中不要转对焦环或变焦。未能收敛时会中止整组。
 - **双重曝光**：合成源是相机 1616×1080 的 screenNail 预览流，主图 3232×2160 是上采样结果，细节不等同于 24MP 原图；建议使用 JPEG 拍摄（RAW / RAW+JPEG 未验证）。第一张会作为正常照片保留。
 - 修改相机内部流程存在风险，详见顶部警告。
 

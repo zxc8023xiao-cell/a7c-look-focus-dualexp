@@ -2,13 +2,13 @@
 
 全部为本项目在 **Sony ILCE-7C（FW 2.00）** 上的实拍/实际输出文件，保留原文件名和原始 EXIF。
 
-## 对焦包围 · FocusBracket
+## 闭环对焦包围 · FocusBracket
 
 | 文件 | 原始文件名 | 尺寸 | 说明 |
 | --- | --- | --- | --- |
 | [`DSC07948-bracket-start.JPG`](DSC07948-bracket-start.JPG) | `DSC07948.JPG` | 6000×4000 | **包围起点**：对焦在近处 —— 前景的充电宝清晰，背景的 USB 接收器虚化 |
 | [`DSC07952-bracket-end.JPG`](DSC07952-bracket-end.JPG) | `DSC07952.JPG` | 6000×4000 | **包围终点**：对焦在远处 —— 背景的 USB 接收器清晰，前景的充电宝虚化 |
-| [`focus-stacked-composite.png`](focus-stacked-composite.png) | `未标题-1.png` | 6000×4003 | **景深合成**：用整组对焦包围照片（含起、终点）后期合成，前后景都清晰 |
+| [`focus-stacked-composite.png`](focus-stacked-composite.png) | `未标题-1.png` | 6000×4003 | **景深合成**：用整组闭环对焦包围照片（含起、终点）后期合成，前后景都清晰 |
 
 - 相机：Sony ILCE-7C，FW 2.00
 - 镜头：E 28-200mm F2.8-5.6 A071 @ 28mm（来自原片 EXIF）
