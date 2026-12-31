@@ -6,7 +6,7 @@
 
 ![Camera](https://img.shields.io/badge/Camera-Sony%20ILCE--7C-2ea44f?style=flat-square)
 ![Firmware](https://img.shields.io/badge/Firmware-2.00-blue?style=flat-square)
-![Version](https://img.shields.io/badge/Version-v0.14.0-8250df?style=flat-square)
+![Version](https://img.shields.io/badge/Version-v0.14.1-8250df?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 
 </div>
@@ -21,20 +21,21 @@
 
 ---
 
-## 🐦 BirdEye 鸟眼模型切换（v0.14.0：v5 分级兜底 + v4 优先级）
+## 🐦 BirdEye 鸟眼模型切换（v0.14.1：默认回到 v4 优先级；v5 分级兜底可选）
 
 **`BirdEye.mod`** 是 A7C FW2.00 的鸟眼识别模型选择器：它从 SD 卡 `BirdEye/` 读取候选权重，在 RAM 中覆盖 `/usr/sabin/sa_aed.bin`，不写 Flash。进入 **`MENU → Mods → 鸟眼模型 → 识别模型`** 可选：
 
 ```text
-v5分级兜底（默认） | v4优先级 | v3公开蒸馏 | v2公开蒸馏 | C1旧版 | 原厂动物
+v5分级兜底 | v4优先级（默认） | v3公开蒸馏 | v2公开蒸馏 | C1旧版 | 原厂动物
 ```
 
 - 需要把 [`mods/BirdEye.mod`](mods/BirdEye.mod) 放 `SD:/mods/`，并把 [`models/v5.bin`](models/v5.bin)、[`models/v4.bin`](models/v4.bin)、[`models/v3.bin`](models/v3.bin)、[`models/v2.bin`](models/v2.bin)、[`models/c1.bin`](models/c1.bin) 放 `SD:/BirdEye/`。（旧 `v1.bin` 已退出菜单）
+- **实机反馈（v0.14.1）：** v0.14.0 默认 v5 时用户反馈“v5 背景明显多了”，与离线纯背景窗 ≥Tlow 从 v4 13.1% 升到 v5 20.4% 的代价一致。v0.14.1 把默认改回 **v4优先级**（低背景误报档）；v5分级兜底仍留在菜单中可选（高召回+头/身兜底档）。
 - 鸟眼模型下，原菜单的「拍摄主体检测 → 动物」会显示为「鸟类」；选「原厂动物」会解除 RAM 覆盖并恢复原厂权重与文字。
-- v1/v2/v3 是用 **BirdGaze_v2 corrected-subset eBird + CUB-200-2011** 公开眼点数据对 C1 微调的修改版。**v4优先级**（v0.13.0）把眼当唯一正类，头/身/背景无眼窗口当分层难负例压制：eBird val 有非眼窗 ≥Tlow 的图像 69.2% → 38.5%，但眼分数更保守。**v5分级兜底**（v0.14.0 默认）改成同一个 score 的分级目标：**眼 1.0 > 头 0.62 > 身体 0.55 > 背景 0**，找不到眼时让头/身窗口作次级落点——eBird val 眼窗 ≥Tlow 75.0% → 80.8%，头窗 ≥Tlow 18.1% → 46.9%，身窗 13.1% → 28.1%；眼未达 Tlow 的图里 52.0% 可由头/身兜底（v4 32.3%）。定位也更好：CUB test mean 2.914 / eBird val 7.03 / eBird test 7.59（v4：2.997 / 7.30 / 7.77）。**代价：纯背景窗 ≥Tlow eBird val 13.1% → 20.4%、test 11.9% → 24.3%，无鸟空帧误触发可能比 v4 多；且 v5 尚未上机。** 要最少背景误报可继续选 v4优先级。
+- v1/v2/v3 是用 **BirdGaze_v2 corrected-subset eBird + CUB-200-2011** 公开眼点数据对 C1 微调的修改版。**v4优先级**（v0.13.0）把眼当唯一正类，头/身/背景无眼窗口当分层难负例压制：eBird val 有非眼窗 ≥Tlow 的图像 69.2% → 38.5%，但眼分数更保守。**v5分级兜底**（v0.14.0 默认；因实机背景明显增多，v0.14.1 起改为可选）改成同一个 score 的分级目标：**眼 1.0 > 头 0.62 > 身体 0.55 > 背景 0**，找不到眼时让头/身窗口作次级落点——eBird val 眼窗 ≥Tlow 75.0% → 80.8%，头窗 ≥Tlow 18.1% → 46.9%，身窗 13.1% → 28.1%；眼未达 Tlow 的图里 52.0% 可由头/身兜底（v4 32.3%）。定位也更好：CUB test mean 2.914 / eBird val 7.03 / eBird test 7.59（v4：2.997 / 7.30 / 7.77）。**代价：纯背景窗 ≥Tlow eBird val 13.1% → 20.4%、test 11.9% → 24.3%，无鸟空帧误触发可能比 v4 多；且 v5 尚未上机。** 要最少背景误报可继续选 v4优先级。
 - **来源 & 许可：** 初始 C1 / Stage74 研究来自 [3D6P-awa/a7r3a-bird-eye](https://github.com/3D6P-awa/a7r3a-bird-eye)（A7R3A Research Non-Commercial License v1.0）；数据来自 [BirdGaze_v2 / Bird_HKE](https://github.com/Tomas-Fitas-Santos/Bird_HKE)（DOI [10.5281/zenodo.20241043](https://doi.org/10.5281/zenodo.20241043)）与 [CUB-200-2011](https://www.vision.caltech.edu/datasets/cub_200_2011/)（DOI [10.22002/D1.20098](https://doi.org/10.22002/D1.20098)）。v5 的分级校准/困难负例方法参考了尼康 EXPEED7 社区公开文档 [YCX81/expeed7-models](https://github.com/YCX81/expeed7-models) 与 [ye602a/FurryKON](https://github.com/ye602a/FurryKON)，不含其权重/代码。`models/*.bin` 为修改衍生权重，**非商业研究使用**，许可与完整来源见 **[docs/bird-eye.md](docs/bird-eye.md)** 及 [`models/LICENSE-A7R3A-RESEARCH-NONCOMMERCIAL-v1.0.txt`](models/LICENSE-A7R3A-RESEARCH-NONCOMMERCIAL-v1.0.txt)。
 
-> 该模块仍是研究候选，公开数据指标见文档；v5 尚未上机，未作量化相机 A/B 保证。重启后模型选择回默认 v5。`v1实验`（不在菜单）负例容易过自信，不建议使用。
+> 该模块仍是研究候选，公开数据指标见文档；v5 已有实机反馈“背景明显多了”（v0.14.0 默认时），所以 v0.14.1 默认改回 v4优先级。重启后模型选择回默认 v4。`v1实验`（不在菜单）负例容易过自信，不建议使用。
 
 ---
 
@@ -116,7 +117,7 @@ v5分级兜底（默认） | v4优先级 | v3公开蒸馏 | v2公开蒸馏 | C1�
 | --- | --- | --- | --- |
 | [`mods/FocusBracket.mod`](mods/FocusBracket.mod) | v0.11.14 | 38,852 B | `09be0521526416953585584d2d06e41eab887dc2f6eb53d0ac2a2eb0baa27add` |
 | [`mods/DblExp.mod`](mods/DblExp.mod) | v0.11.14 | 30,984 B | `d6a54bdf11ddf31ab073970569dd65ab44c61281fa72c4699557ca695b1f77b1` |
-| [`mods/BirdEye.mod`](mods/BirdEye.mod) | v0.14.0 | 3,516 B | `6ce58a089e851808c1246606d5cef62b7f33e71abeb59a799eef9704efdef29a` |
+| [`mods/BirdEye.mod`](mods/BirdEye.mod) | v0.14.1 | 3,516 B | `567cc67e804408a9c4515e0d70d638fd748288aef121974a7628105d2e4555bc` |
 
 完整校验见 [`checksums.sha256`](checksums.sha256)。把需要的 `.mod` 放到 SD 卡 `/mods/` 目录即可，无需刷固件。
 
@@ -150,8 +151,8 @@ v5分级兜底（默认） | v4优先级 | v3公开蒸馏 | v2公开蒸馏 | C1�
 ├── mods/                    # .mod 成品（放进 SD:/mods/）
 │   ├── FocusBracket.mod     # 闭环对焦包围 v0.11.14
 │   ├── DblExp.mod           # 双重曝光 v0.11.14
-│   └── BirdEye.mod          # 鸟眼模型选择器 v0.14.0（权重在 models/ → SD:/BirdEye/）
-├── models/                  # 六个 A7C 0x0E 鸟眼权重（v5默认/v4/v3/v2/c1；v1历史，不在菜单）
+│   └── BirdEye.mod          # 鸟眼模型选择器 v0.14.1（权重在 models/ → SD:/BirdEye/）
+├── models/                  # 六个 A7C 0x0E 鸟眼权重（v4默认/v5/v3/v2/c1；v1历史，不在菜单）
 ├── docs/                    # 安装、功能说明
 ├── assets/                  # README 用压缩预览图 + 菜单样式示意图
 ├── samples/                 # 桌面样张原文件（全分辨率，原始 EXIF）
@@ -170,7 +171,7 @@ v5分级兜底（默认） | v4优先级 | v3公开蒸馏 | v2公开蒸馏 | C1�
 - 需要 **MLV2 模组管理器**；本仓库只提供 `.mod` 文件、文档和样张，不包含加载器。
 - **闭环对焦包围**：依赖镜头返回的 `FocusDist`。自动切 MF 是“尽力而为”，建议先把相机/镜头设为 MF 再开始；拍摄中不要转对焦环或变焦。未能收敛时会中止整组。
 - **双重曝光**：合成源是相机 1616×1080 的 screenNail 预览流，主图 3232×2160 是上采样结果，细节不等同于 24MP 原图；建议使用 JPEG 拍摄（RAW / RAW+JPEG 未验证）。第一张会作为正常照片保留。
-- **BirdEye**：仅 FW 2.00 + MLV2/`a7c_boot`；只改 RAM 中 Stage74 权重，不改 Flash；是研究候选，不是 Sony 原厂鸟眼功能。v3 经用户上机反馈“比之前准了”，但没有量化相机 A/B；v4 优先级权重只在公开留出集上验证（eBird 域头/身/背景误报明显下降，眼分数更保守），尚未上机；v5 分级兜底把同一条 score 改为 眼1.0 > 头0.62 > 身0.55 > 背景0，眼召回/定位提升、头/身可兜底，但纯背景窗≥Tlow 从 13.1% 升到 20.4%（eBird val），无鸟空帧误触发风险增加，**v5 尚未上机**；权重的来源与许可见 `docs/bird-eye.md`。
+- **BirdEye**：仅 FW 2.00 + MLV2/`a7c_boot`；只改 RAM 中 Stage74 权重，不改 Flash；是研究候选，不是 Sony 原厂鸟眼功能。v3 经用户上机反馈“比之前准了”，但没有量化相机 A/B。v4 优先级在 v0.13.0 默认时用户反馈“眼睛和背景识别比较多，其它部位很少”→ 做 v5 分级兜底；v0.14.0 默认 v5 实测后用户反馈“**v5 背景明显多了**”，与离线纯背景窗≥Tlow 从 13.1% 升到 20.4% 的代价一致 → v0.14.1 默认改回 **v4优先级**，v5 仍留菜单可选；权重的来源与许可见 `docs/bird-eye.md`。
 - 修改相机内部流程存在风险，详见顶部警告。
 
 ---

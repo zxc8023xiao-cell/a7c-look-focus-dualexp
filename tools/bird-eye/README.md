@@ -12,7 +12,7 @@ The mod source is original code by `zxc8023xiao-cell`, except that it includes t
 credited in `docs/bird-eye.md` and `models/README.md`; those weights are non-commercial.
 
 `BirdEye.mod` is SMOD v2 with `--auto-on` and a native submenu item
-(`识别模型`, options `v5分级兜底|v4优先级|v3公开蒸馏|v2公开蒸馏|C1旧版|原厂动物`, default 0).
+(`识别模型`, options `v5分级兜底|v4优先级|v3公开蒸馏|v2公开蒸馏|C1旧版|原厂动物`, default 1 = v4优先级 since v0.14.1; v0.14.0 briefly defaulted to option 0 = v5分级兜底 after real-camera feedback of more background triggers).
 Options 0..4 map to `B:/BirdEye/{v5,v4,v3,v2,c1}.bin`; option 5 is the stock factory model
 (no SD file, just un-binds the RAM override). `v1实验` was removed from the 6-option menu
 (the file stays in models/ for history). It has no SMOD hooks, so it can coexist with
