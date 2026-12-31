@@ -1,7 +1,7 @@
 /* BirdEyeA7C SMOD v2: persistent SD-card bird-eye model selector for ILCE-7C FW2.00.
  *
  * Auto-on. Mods -> 鸟眼模型 -> 识别模型: choose one of the 95-op 0x0E birds
- * (v3 default, v2, C1, v1) or the stock factory model. The mod:
+ * (v4 priority default, v3, v2, C1, v1) or the stock factory model. The mod:
  *   1. mounts a private 4MB tmpfs at /tmp_bt/birdmnt
  *   2. reads the selected .bin from SD via Sony Fsys (B:/BirdEye/*.bin)
  *   3. writes it to /tmp_bt/birdmnt/sa_aed.bin, bind-mounts it over /usr/sabin/sa_aed.bin
@@ -20,7 +20,7 @@ typedef unsigned int  u32;
 #define BIRD_TMPBIN "/tmp_bt/birdmnt/sa_aed.bin"
 #define BIRD_SA     "/usr/sabin/sa_aed.bin"
 #define BIRD_STROFF 86460u
-#define BIRD_SELMAX 4u
+#define BIRD_SELMAX 5u   /* stock factory option index; 0..4 are SD models (v4,v3,v2,c1,v1) */
 
 #define NR_lseek_sys  19
 #define NR_mount_sys  21
@@ -153,11 +153,12 @@ typedef int (*bird_fclose_fn)(u32);
 static const char *bird_model_path(u32 sel)
 {
     switch (sel) {
-    case 0: return "B:/BirdEye/v3.bin";
-    case 1: return "B:/BirdEye/v2.bin";
-    case 2: return "B:/BirdEye/c1.bin";
-    case 3: return "B:/BirdEye/v1.bin";
-    default: return "B:/BirdEye/v3.bin";
+    case 0: return "B:/BirdEye/v4.bin";
+    case 1: return "B:/BirdEye/v3.bin";
+    case 2: return "B:/BirdEye/v2.bin";
+    case 3: return "B:/BirdEye/c1.bin";
+    case 4: return "B:/BirdEye/v1.bin";
+    default: return "B:/BirdEye/v4.bin";
     }
 }
 

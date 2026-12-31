@@ -4,8 +4,8 @@
 from __future__ import annotations
 import pathlib, re, subprocess, sys, json, os
 
-ROOT = pathlib.Path(os.environ.get('A7C_LOOK_ROOT', r'C:\tools\a7c-look'))
-SRC = pathlib.Path(__file__).resolve().parent
+ROOT = pathlib.Path(r'C:\tools\a7c-look')
+SRC = pathlib.Path(r'C:\Users\cocoro\Documents\deepseek-harness\default-workspace\a7c-bird-eye-distill\sd_mod')
 OUT = SRC / 'build'
 MLV2 = ROOT / 'mlv2'
 MODSRC = ROOT / 'mod-src'
@@ -48,7 +48,7 @@ def main():
     rc, out = run([sys.executable, 'pack_smod.py', '--elf', elf, '--name', '鸟眼模型',
                    '--on', 'bird_life', '--off', 'bird_life', '--bss', str(bss), '--auto-on',
                    '--submenu-bss-off', '0', '--submenu-cfg', 'bird_cfg',
-                   '--submenu-item', '识别模型:0:v3公开蒸馏|v2公开蒸馏|C1旧版|v1实验|原厂动物',
+                   '--submenu-item', '识别模型:0:v4优先级|v3公开蒸馏|v2公开蒸馏|C1旧版|v1实验|原厂动物',
                    '--out', mod], cwd=MLV2)
     print(out)
     if rc != 0: print('PACK FAIL', rc); return 1
