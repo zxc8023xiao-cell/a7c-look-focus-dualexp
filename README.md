@@ -1,12 +1,12 @@
 <div align="center">
 
-# A7C LOOK · 闭环对焦包围 & 双重曝光
+# A7C LOOK · 闭环对焦包围 & 双重曝光 & 鸟眼模型
 
-**Sony ILCE-7C（FW 2.00）机内功能模组 —— 不接手机、不接电脑，相机自己完成闭环对焦包围与双重曝光。**
+**Sony ILCE-7C（FW 2.00）机内功能模组 —— 不接手机、不接电脑，相机自己完成闭环对焦包围、双重曝光与鸟眼模型切换。**
 
 ![Camera](https://img.shields.io/badge/Camera-Sony%20ILCE--7C-2ea44f?style=flat-square)
 ![Firmware](https://img.shields.io/badge/Firmware-2.00-blue?style=flat-square)
-![Version](https://img.shields.io/badge/Version-v0.11.14-8250df?style=flat-square)
+![Version](https://img.shields.io/badge/Version-v0.12.0-8250df?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 
 </div>
@@ -18,6 +18,23 @@
 > **这不是普通的（开环步进）对焦包围，而是闭环对焦包围。** 普通对焦包围按预设步数/时长盲走，无法确认镜头是否真的到位；本模组每一步都用 **`FocusDist` 实时对焦距离反馈** 闭环控制，到位（±0.80 位置点）才拍，丢步会重试，走不到会中止而不是乱拍。
 >
 > Mods 菜单里它的显示名是「对焦包围」，但功能上是 **FocusDist 闭环对焦包围**。
+
+---
+
+## 🐦 新功能：BirdEye 鸟眼模型切换（v0.12.0）
+
+**`BirdEye.mod`** 是 A7C FW2.00 的鸟眼识别模型选择器：它从 SD 卡 `BirdEye/` 读取候选权重，在 RAM 中覆盖 `/usr/sabin/sa_aed.bin`，不写 Flash。进入 **`MENU → Mods → 鸟眼模型 → 识别模型`** 可选：
+
+```text
+v3公开蒸馏（默认） | v2公开蒸馏 | C1旧版 | v1实验 | 原厂动物
+```
+
+- 需要把 [`mods/BirdEye.mod`](mods/BirdEye.mod) 放 `SD:/mods/`，并把 [`models/v3.bin`](models/v3.bin)、[`models/v2.bin`](models/v2.bin)、[`models/c1.bin`](models/c1.bin)、[`models/v1.bin`](models/v1.bin) 放 `SD:/BirdEye/`。
+- 鸟眼模型下，原菜单的「拍摄主体检测 → 动物」会显示为「鸟类」；选「原厂动物」会解除 RAM 覆盖并恢复原厂权重与文字。
+- v1/v2/v3 是用 **BirdGaze_v2 corrected-subset eBird + CUB-200-2011** 公开眼点数据对 C1 微调的修改版；推荐 v3。`v1实验` 负例容易过自信，不建议作为默认模型。
+- **来源 & 许可：** 初始 C1 / Stage74 研究来自 [3D6P-awa/a7r3a-bird-eye](https://github.com/3D6P-awa/a7r3a-bird-eye)（A7R3A Research Non-Commercial License v1.0）；数据来自 [BirdGaze_v2 / Bird_HKE](https://github.com/Tomas-Fitas-Santos/Bird_HKE)（DOI [10.5281/zenodo.20241043](https://doi.org/10.5281/zenodo.20241043)）与 [CUB-200-2011](https://www.vision.caltech.edu/datasets/cub_200_2011/)（DOI [10.22002/D1.20098](https://doi.org/10.22002/D1.20098)）。`models/*.bin` 为修改衍生权重，**非商业研究使用**，许可与完整来源见 **[docs/bird-eye.md](docs/bird-eye.md)** 及 [`models/LICENSE-A7R3A-RESEARCH-NONCOMMERCIAL-v1.0.txt`](models/LICENSE-A7R3A-RESEARCH-NONCOMMERCIAL-v1.0.txt)。
+
+> 该模块仍是研究候选，公开数据指标见文档；SD 卡底座多模型切换为 v0.12.0 新增，未作量化相机 A/B 保证。重启后模型选择回默认 v3。
 
 ---
 
@@ -99,6 +116,7 @@
 | --- | --- | --- | --- |
 | [`mods/FocusBracket.mod`](mods/FocusBracket.mod) | v0.11.14 | 38,852 B | `09be0521526416953585584d2d06e41eab887dc2f6eb53d0ac2a2eb0baa27add` |
 | [`mods/DblExp.mod`](mods/DblExp.mod) | v0.11.14 | 30,984 B | `d6a54bdf11ddf31ab073970569dd65ab44c61281fa72c4699557ca695b1f77b1` |
+| [`mods/BirdEye.mod`](mods/BirdEye.mod) | v0.12.0 | 3,484 B | `1ce11c7b1ff7ae280646ee8760fa4899150e4960b712674772f87681da0b9e51` |
 
 完整校验见 [`checksums.sha256`](checksums.sha256)。把需要的 `.mod` 放到 SD 卡 `/mods/` 目录即可，无需刷固件。
 
@@ -109,8 +127,9 @@
 > 前提：相机已安装 **MLV2 模组框架**（如 `a7c-open-plugin` / `a7c_boot` 的 SD 启动环境）并能看到 **MENU → Mods** 页面。
 
 1. 将 [`mods/FocusBracket.mod`](mods/FocusBracket.mod) 和/或 [`mods/DblExp.mod`](mods/DblExp.mod) 复制到 SD 卡根目录的 `mods/` 文件夹。
+   BirdEye 另需把 [`mods/BirdEye.mod`](mods/BirdEye.mod) 放 `SD:/mods/`，四个 `models/*.bin` 放 `SD:/BirdEye/`（文件名不变）。
 2. 插入 SD 卡开机（装好模组后首次启动较慢是正常的）。
-3. `MENU` → 切到 **Mods** 页 → 找到 **对焦包围 / 机内双曝**（中文名）。
+3. `MENU` → 切到 **Mods** 页 → 找到 **对焦包围 / 机内双曝 / 鸟眼模型**（中文名）。
 4. 打开对应模组，按屏幕上的设置页/原生子菜单操作。
 
 详细步骤与注意事项见 **[docs/install.md](docs/install.md)**。
@@ -122,14 +141,17 @@
 - **[docs/install.md](docs/install.md)** —— 安装、首次设置、常见问题
 - **[docs/focus-bracket.md](docs/focus-bracket.md)** —— 闭环对焦包围完整说明（闭环原理、参数、调参建议、限制）
 - **[docs/double-exposure.md](docs/double-exposure.md)** —— 双重曝光完整说明（5 种模式、取景残影、出图规格）
+- **[docs/bird-eye.md](docs/bird-eye.md)** —— BirdEye 鸟眼模型选择器、模型指标、来源与许可
 - **[RELEASE_NOTES.md](RELEASE_NOTES.md)** —— 版本说明（v0.11.14 等）
 - **[samples/README.md](samples/README.md)** —— 样张来源与参数说明
 
 ```text
 .
-├── mods/                    # 两个 .mod 成品（放进 SD:/mods/）
+├── mods/                    # .mod 成品（放进 SD:/mods/）
 │   ├── FocusBracket.mod     # 闭环对焦包围 v0.11.14
-│   └── DblExp.mod           # 双重曝光 v0.11.14
+│   ├── DblExp.mod           # 双重曝光 v0.11.14
+│   └── BirdEye.mod          # 鸟眼模型选择器 v0.12.0（权重在 models/ → SD:/BirdEye/）
+├── models/                  # 四个 A7C 0x0E 鸟眼权重（非商业；来源见 models/README.md）
 ├── docs/                    # 安装、功能说明
 ├── assets/                  # README 用压缩预览图 + 菜单样式示意图
 ├── samples/                 # 桌面样张原文件（全分辨率，原始 EXIF）
@@ -148,6 +170,7 @@
 - 需要 **MLV2 模组管理器**；本仓库只提供 `.mod` 文件、文档和样张，不包含加载器。
 - **闭环对焦包围**：依赖镜头返回的 `FocusDist`。自动切 MF 是“尽力而为”，建议先把相机/镜头设为 MF 再开始；拍摄中不要转对焦环或变焦。未能收敛时会中止整组。
 - **双重曝光**：合成源是相机 1616×1080 的 screenNail 预览流，主图 3232×2160 是上采样结果，细节不等同于 24MP 原图；建议使用 JPEG 拍摄（RAW / RAW+JPEG 未验证）。第一张会作为正常照片保留。
+- **BirdEye**：仅 FW 2.00 + MLV2/`a7c_boot`；只改 RAM 中 Stage74 权重，不改 Flash；是研究候选，不是 Sony 原厂鸟眼功能。v3 经用户上机反馈“比之前准了”，但没有量化相机 A/B；权重的来源与许可见 `docs/bird-eye.md`。
 - 修改相机内部流程存在风险，详见顶部警告。
 
 ---
@@ -155,10 +178,15 @@
 ## 🙏 致谢
 
 - **MLV2 / `sony-a7c-open-plugin`、`a7c_boot`**（waisiwei 等）—— 提供了 A7C 的模组加载与常驻框架。
+- **[3D6P-awa/a7r3a-bird-eye](https://github.com/3D6P-awa/a7r3a-bird-eye)** —— A7R3A SA-AED Stage74 鸟眼重训、C1 权重、坐标约定与真机验证；本仓库 BirdEye 是它的 A7C 修改衍生作品，按其《A7R3A 研究非商业许可 v1.0》使用。
+- **[BirdGaze_v2 / Tomas-Fitas-Santos/Bird_HKE](https://github.com/Tomas-Fitas-Santos/Bird_HKE)**（Zenodo DOI 10.5281/zenodo.20241043）与 **[CUB-200-2011](https://www.vision.caltech.edu/datasets/cub_200_2011/)** —— 公开鸟眼关键点标注数据，仅作非商业研究；本仓库不重新分发数据集。
+- **[qn06142/zv-e10-re](https://github.com/qn06142/zv-e10-re)** —— UXC / `string_<lang>_f.uxc` 字符串表格式研究参考。
 - **[nolan2628/ZVE10-Plugin](https://github.com/nolan2628/ZVE10-Plugin)** —— 对焦包围的思路与 FocusDrive 时序参考。
 - **[PCIEARIA/A6400-Extra-Menu](https://github.com/PCIEARIA/A6400-Extra-Menu)** —— 机内双重曝光的思路来源（A6400 版）。
 - 以及所有公开 Sony 相机研究资料的作者。
 
 ## 📄 License
 
-[MIT](LICENSE) · 非官方项目，与 Sony 无关。
+代码与文档 [MIT](LICENSE) · 非官方项目，与 Sony 无关。
+
+`models/*.bin` 权重为上游 C1 的修改衍生作品，适用《A7R3A 研究非商业许可 v1.0》（见 [`models/LICENSE-A7R3A-RESEARCH-NONCOMMERCIAL-v1.0.txt`](models/LICENSE-A7R3A-RESEARCH-NONCOMMERCIAL-v1.0.txt)），**仅限非商业研究，禁止商用/倒卖/付费再分发**。本仓库不包含 Sony 原厂固件。

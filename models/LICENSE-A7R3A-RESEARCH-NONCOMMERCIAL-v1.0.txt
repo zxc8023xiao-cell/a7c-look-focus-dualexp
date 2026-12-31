@@ -1,0 +1,88 @@
+A7R3A Research Non-Commercial License v1.0
+A7R3A 研究非商业许可 v1.0
+
+Copyright (c) 2026 3D6P-awa (A7R3A Research Contributors)
+All rights reserved. 保留所有权利。
+
+===============================================================================
+中文条款（以此为准）
+===============================================================================
+
+1. 定义与适用范围
+
+   本许可适用于本仓库中由 3D6P-awa / A7R3A Research Contributors 制作的原创内容
+   （文档、脚本、配置、权重候选、训练产物、图片、数据等，下称“本作品”），
+   但下列内容除外：
+
+   (a) 文件内另有明确许可声明的内容；
+   (b) 来自第三方或上游开源项目的内容（包括移植/衍生部分）；这些部分仍适用其原
+       许可证（见 NOTICE、各文件头、上游仓库）；
+   (c) Sony 固件、原厂文件/权重及相关知识产权（归 Sony 所有；本仓库不包含原厂
+       固件，亦不授予任何 Sony 权利）。
+
+2. 允许的使用
+
+   在遵守本许可的前提下，允许任何人为个人学习、非商业研究、非营利教学或学术
+   研究之目的：
+
+   (a) 下载、复制、运行、研究本作品；
+   (b) 修改、合并本作品，并以非商业方式免费再分发修改版或衍生作品。
+
+3. 禁止商用与倒卖（核心条款）
+
+   未经版权所有者事先书面许可，任何人不得：
+
+   (a) 将本作品或其修改版/衍生作品用于任何商业目的（包括但不限于产品、服务、
+       收费咨询、付费培训、广告、商业部署/演示、收费代做、商业项目交付）；
+   (b) 出售、转售、倒卖、拍卖、竞价、打包销售、付费墙分发、会员专享分发本作品
+       或其修改版；
+   (c) 以任何形式向他人收取费用以提供本作品或基于本作品的修改版（包括但不限于
+       网盘/下载站、付费群、付费资料包、付费教程、知识付费平台等）；
+   (d) 删除、遮挡、篡改版权声明、作者署名、来源链接或许可声明。
+
+   获取商业授权请联系 GitHub 账号 @3D6P-awa 并取得书面许可。
+
+4. 再分发条件
+
+   非商业再分发时必须：附带本 LICENSE 文本；保留本版权与许可声明及作者署名；
+   给出原仓库链接；对修改版明确标注“已修改”。不得暗示原作者为修改版背书。
+
+5. 无担保
+
+   本作品按“现状”提供，不附带任何明示或暗示担保（包括但不限于适销性、特定
+   用途适用性、不侵权）；使用风险自负，版权所有者不对任何直接或间接损失承担
+   责任。
+
+6. 终止
+
+   违反本许可任何条款时，授予你的许可自动终止，你须立即停止使用并删除/销毁
+   所有副本。本许可不影响你依据其他许可证（如第三方 MIT）已合法取得的权利。
+
+7. 其他
+
+   本许可不授予商标、专利或 Sony 相关权利。若本许可任何条款被认定无效或不可
+   执行，其余条款继续有效。
+
+   说明：若本仓库的早期快照曾以 MIT 许可发布，对于已依据 MIT 获得的授权，依
+   MIT 条款继续有效。本许可适用于本 LICENSE 加入后发布的版本。
+
+===============================================================================
+English summary (for reference; the Chinese text above prevails)
+===============================================================================
+
+Copyright (c) 2026 3D6P-awa (A7R3A Research Contributors). All rights reserved.
+
+Permission is granted, free of charge, to use, copy, modify and redistribute the
+original content for personal, non-commercial research, study and teaching only,
+provided that this LICENSE and copyright notice are retained, the source
+repository is cited, and modifications are indicated.
+
+Commercial use and resale are strictly prohibited without prior written
+permission: you may not sell, resell, bundle for sale, paywall, or charge any fee
+for this work or any derivative. For commercial licensing contact @3D6P-awa on
+GitHub.
+
+Third-party/upstream materials remain under their own licenses; Sony
+firmware/weights and related rights belong to Sony.
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

@@ -1,5 +1,20 @@
 # 版本说明
 
+## v0.12.0 · 2026-12-31
+
+新增 **BirdEye 鸟眼模型选择器**（`mods/BirdEye.mod`），建立在现有 FocusBracket / DblExp 之上，不改它们。
+
+- 新的 SMOD v2 模组：`MENU → Mods → 鸟眼模型 → 识别模型`，原生子菜单可选 `v3公开蒸馏（默认）/ v2公开蒸馏 / C1旧版 / v1实验 / 原厂动物`。
+- 至少需要把四个 `models/*.bin` 放到 `SD:/BirdEye/`（mod 仅 3,484 B，不内嵌 1.07MB 权重）。mod 通过 Fsys 读取 SD、写入临时 tmpfs，再 bind mount 到 `/usr/sabin/sa_aed.bin`；选择原厂时只解除覆盖，不分发原厂文件，不写 Flash。
+- 鸟眼模型下菜单「拍摄主体检测 → 动物」运行期显示为「鸟类」（修改 im.elf 已映射的 `string_simplifiedchinese_f.uxc`）；原厂选项恢复「动物」。此修改只存在于 RAM。
+- 模型：v3/v2 为公开数据微调；C1 为旧版 A7C 移植；v1 为实验版（负例容易过自信，不推荐）。默认 v3。公开数据留出结果：CUB test 平均误差 C1 3.362 → v3 3.120 网格；BirdGaze eBird val 10.43 → 7.71；eBird test 10.68 → 8.12。用户曾反馈 v3 上机“比之前准了”，未做量化相机 A/B。选择不跨重启记忆（回默认 v3）。
+- **来源：** 初始 C1 与 Stage74 架构来自 [3D6P-awa/a7r3a-bird-eye](https://github.com/3D6P-awa/a7r3a-bird-eye)；训练标注来自 BirdGaze_v2（[Tomas-Fitas-Santos/Bird_HKE](https://github.com/Tomas-Fitas-Santos/Bird_HKE)，Zenodo DOI 10.5281/zenodo.20241043）与 CUB-200-2011。权重为修改衍生作品，按上游《A7R3A 研究非商业许可 v1.0》提供，**仅限非商业研究**；详见 [docs/bird-eye.md](docs/bird-eye.md) 与 [models/README.md](models/README.md)。
+- 文件：`BirdEye.mod` 3,484 B，SHA-256 `1ce11c7b1ff7ae280646ee8760fa4899150e4960b712674772f87681da0b9e51`；模型哈希见 `checksums.sha256`。
+
+> 状态：v3 权重的鸟眼效果已在相机上人工对比；但这个 SD 多模型选择 mod 为 2026-12-31 新构建，尚未完成重启后的完整实机验证。原厂 FocusBracket / DblExp 文件未改动。
+
+---
+
 ## v0.11.14 · 2026-12-23
 
 首个公开发布包，包含 **闭环对焦包围 FocusBracket** 与 **双重曝光 DblExp** 两款 A7C 机内模组。

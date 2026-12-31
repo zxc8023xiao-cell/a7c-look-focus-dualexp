@@ -1,0 +1,16 @@
+# BirdEye source/build provenance
+
+`bird_eye_mod.c` is the source of `mods/BirdEye.mod` (SMOD v2).
+`build_birdmod.py` builds it with the existing A7C local research SDK:
+
+- `A7C_LOOK_ROOT` defaults to `C:\tools\a7c-look` (MLV2 `pack_smod.py`, `mod_rt.h`, `build-zvc/mod_v2_bss.ld`).
+- ARM toolchain defaults to `C:\tools\a7c-dev\arm-toolchain\bin`.
+- Output: `tools/bird-eye/build/BirdEye.mod`.
+
+The mod source is original code by `zxc8023xiao-cell`, except that it includes the local
+`mod_rt.h` helper by the a7c-look/MLV2 project. Weight binaries and upstream research are
+credited in `docs/bird-eye.md` and `models/README.md`; those weights are non-commercial.
+
+`BirdEye.mod` is SMOD v2 with `--auto-on` and a native submenu item
+(`识别模型`, options `v3公开蒸馏|v2公开蒸馏|C1旧版|v1实验|原厂动物`, default 0).
+It has no SMOD hooks, so it can coexist with FocusBracket, DblExp etc.
