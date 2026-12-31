@@ -48,7 +48,7 @@ def main():
     rc, out = run([sys.executable, 'pack_smod.py', '--elf', elf, '--name', '鸟眼模型',
                    '--on', 'bird_life', '--off', 'bird_life', '--bss', str(bss), '--auto-on',
                    '--submenu-bss-off', '0', '--submenu-cfg', 'bird_cfg',
-                   '--submenu-item', '识别模型:0:v4优先级|v3公开蒸馏|v2公开蒸馏|C1旧版|v1实验|原厂动物',
+                   '--submenu-item', '识别模型:0:v5分级兜底|v4优先级|v3公开蒸馏|v2公开蒸馏|C1旧版|原厂动物',
                    '--out', mod], cwd=MLV2)
     print(out)
     if rc != 0: print('PACK FAIL', rc); return 1
