@@ -1,5 +1,22 @@
 # 版本说明
 
+## v0.15.0 · 2027-01-01
+
+**精简为 3 项菜单：`v4优先级（默认） | C1基础 | 原厂动物`。**
+
+- 用户要求“只留 v4、最早的基础模型、原厂动物”。当前 release 仅含 `models/v4.bin`（`ab06ce0d…f69182`，未改）+ `models/c1.bin`（`f4f37292…1b6a21`）；**移除** `v1.bin / v2.bin / v3.bin / v5.bin`（旧版见 git tag `v0.14.1` 及更早）。SD 上旧 `BirdEye/v1,v2,v3,v5.bin` 与 `factory.bin` 可删，mod 不读。
+- `BirdEye.mod` 重建（SMOD v2，无 hooks）：`BIRD_SELMAX=2`（0→`B:/BirdEye/v4.bin`，1→`c1.bin`，2=原厂 umount）；3,420 B，SHA-256 `244e8d2b514f473a839838ba56a66b366cacb81bf77353577932846cb1882d99`。
+- **v4 精修结果（未采用，v4.bin 没变）**：按“score-head-only + v4 高分训练负例过采样”跑了三组 101 参数（`w_6_29` 100 + `w_6_30` bias）的保守精修（`public_v15/v16/v17_scorehead*`）：
+  - v15 pos_weight 1.2：eBird val 整图非眼窗≥Tlow 38.5%→**30.8%**，但眼窗≥Tlow 75.0%→71.2%、≥Thigh 52.3%→48.5%（丢召回，未过门）。
+  - v17 pos_weight 1.5：眼≥Tlow 75.0%持平，≥Thigh 52.3%→51.2%，非眼≥Tlow 38.5%→37.7%（基本持平，不达门）。
+  - v16 pos_weight 2.0：眼≥Tlow 78.5%、≥Thigh 55.4% 更高，但非眼≥Tlow 46.9%、CUB test 21.9%（背景/误报变差，未过门）。
+  - 仅改 2 个 op 文件（op29/op30），坐标头与其它 93 op 完全不动；结论：在 v4 上只调 score 头加难负例只能在“眼召回 ↔ 非眼误报”之间移动，未找到双改善点 → **保持原 v4 默认**（并把 101 参数精修留工作区）。
+- 另修：GPU 训练进程在全部 epoch 文件/日志落盘后退出时偶发 `0xC0000005`（Windows 弹窗 python.exe 应用错误“引用了 0x1 内存”）。原因是 CUDA/torch 2.14.1 teardown（共享 venv）。训练脚本已在刷新 stdout/stderr 后 `os._exit(0)` 跳过析构器；smoke test 退出码 0。该弹窗**不影响已保存的 ckpt**。
+- Release zip `a7c-bird-eye-mod-v0.15.0.zip`：938,812 B，SHA-256 `247c934eda5039084d6527985effdd2ffe85b8128038b15514706012334088e6`，仅含 `BirdEye/{v4,c1}.bin` + LICENSE/MODELS/README + `mods/BirdEye.mod`。
+- 2027-01-01 09:40 上海：SD 仍未插在 PC（只有 C:），未写卡/未做相机实测；仓库/Release 通过 GitHub REST API。v4 实机反馈沿用此前（v3→v4 眼更准、背景仍有、头/身少）。
+
+---
+
 ## v0.14.1 · 2026-12-31
 
 **实机反馈修正：默认从 v5分级兜底改回 v4优先级。**
